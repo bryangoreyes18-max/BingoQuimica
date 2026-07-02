@@ -1,0 +1,415 @@
+/* VARIABLES DE DISEÑO Y PALETA CIENTÍFICA */
+:root {
+    --bg-main: #f0f4f8;
+    --bg-card: #ffffff;
+    --primary: #1a5f7a;
+    --primary-light: #228aae;
+    --secondary: #2d98da;
+    --success: #20bf6b;
+    --danger: #eb3b5a;
+    --text-dark: #2c3e50;
+    --text-light: #7f8c8d;
+    --border-color: #d1d8e0;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    --radius: 12px;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ESTILOS GENERALES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    padding-bottom: 40px;
+}
+
+/* HEADER */
+.app-header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0f3d4f 100%);
+    color: #ffffff;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.header-container h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.header-container .subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.app-container {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* PANEL DEL JURADO (3 COLUMNAS RECTAS) */
+.jury-panel {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 992px) {
+    .jury-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* TARJETAS CONTENEDORAS */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.card h2, .card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--bg-main);
+    padding-bottom: 10px;
+}
+
+/* CONFIGURACIÓN DE BOTONES */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.btn {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(26, 95, 122, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(45, 152, 218, 0.2);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #45aaf2;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background-color: transparent;
+    color: var(--danger);
+    border: 2px solid var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: var(--danger);
+    color: white;
+}
+
+.btn:disabled {
+    background-color: var(--border-color) !important;
+    color: var(--text-light) !important;
+    border: none !important;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.stats-box {
+    background-color: var(--bg-main);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+/* SECCIÓN PISTAS */
+.clues-placeholder {
+    text-align: center;
+    margin: auto 0;
+    color: var(--text-light);
+    padding: 40px 0;
+}
+
+.clues-placeholder .icon-flask {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.clues-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 576px) {
+    .clues-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+.clues-list li {
+    background-color: var(--bg-main);
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    border-left: 4px solid var(--secondary);
+}
+
+.clues-list li strong {
+    color: var(--text-dark);
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.config-text {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* PANEL RESPUESTA REVELADA */
+.response-wrapper {
+    margin: auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 180px;
+}
+
+.response-blur {
+    width: 100%;
+    height: 140px;
+    background: linear-gradient(45deg, #dfe6e9, #b2bec3);
+    border-radius: var(--radius);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    color: #7f8c8d;
+    border: 3px dashed var(--border-color);
+}
+
+.response-revealed {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #e3faf2;
+    border: 2px solid var(--success);
+    padding: 20px;
+    border-radius: var(--radius);
+    width: 100%;
+    animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.element-badge {
+    background-color: var(--success);
+    color: white;
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(32, 191, 107, 0.3);
+}
+
+.element-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.element-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0f5132;
+}
+
+.element-details {
+    font-size: 0.9rem;
+    color: #157347;
+}
+
+/* TABLA PERIÓDICA CON CSS GRID */
+.table-section {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.table-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--bg-main);
+    padding-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .table-header-info {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.color-pending { background-color: #f1f2f6; border: 1px solid var(--border-color); }
+.color-drawn { background-color: var(--success); }
+
+/* Grid de la Tabla Química */
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(55px, 1fr));
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+/* Celdas de Elementos */
+.cell {
+    background-color: #f1f2f6;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.cell-empty {
+    visibility: hidden;
+}
+
+.cell-z {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.cell-symbol {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-dark);
+}
+
+.cell-name {
+    font-size: 0.55rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-light);
+}
+
+/* Modificadores de estado en la tabla */
+.cell-drawn {
+    background-color: #e3faf2 !important;
+    border-color: var(--success) !important;
+    animation: flashGreen 0.6s ease-out;
+}
+
+.cell-drawn .cell-symbol { color: #0f5132; }
+.cell-drawn .cell-z, .cell-drawn .cell-name { color: var(--success); }
+
+/* UTILIDADES Y ANIMACIONES */
+.hidden { display: none !important; }
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes flashGreen {
+    0% { background-color: var(--success); transform: scale(1.1); }
+    100% { background-color: #e3faf2; transform: scale(1); }
+}
+
+.app-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+}

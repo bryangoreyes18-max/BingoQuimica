@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo Químico - Panel del Jurado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <h1>Bingo de la Tabla Periódica</h1>
+            <p class="subtitle">Día del Logro • Panel Oficial del Jurado</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <section class="jury-panel">
+            <div class="card card-control">
+                <h2>Control del Sorteo</h2>
+                <div class="stats-box">
+                    <span id="elements-counter">Elementos restantes: --/--</span>
+                </div>
+                <div class="action-buttons">
+                    <button id="btn-draw" class="btn btn-primary">SORTEAR ELEMENTO</button>
+                    <button id="btn-reveal" class="btn btn-secondary" disabled>Mostrar Respuesta</button>
+                    <button id="btn-reset" class="btn btn-danger">Reiniciar Sorteo</button>
+                </div>
+            </div>
+
+            <div class="card card-clues" id="clues-card">
+                <div class="clues-placeholder" id="clues-placeholder">
+                    <div class="icon-flask">🧪</div>
+                    <h3>Presione "SORTEAR ELEMENTO" para iniciar</h3>
+                    <p>Las pistas del elemento representativo seleccionado aparecerán en este panel.</p>
+                </div>
+                
+                <div class="clues-content hidden" id="clues-content">
+                    <h3>🔬 Pistas del Elemento</h3>
+                    <ul class="clues-list">
+                        <li><strong>Grupo:</strong> <span id="clue-group"></span></li>
+                        <li><strong>Período:</strong> <span id="clue-period"></span></li>
+                        <li><strong>Familia Química:</strong> <span id="clue-family"></span></li>
+                        <li><strong>Clasificación:</strong> <span id="clue-type"></span></li>
+                        <li><strong>Estado Físico (25°C):</strong> <span id="clue-state"></span></li>
+                        <li><strong>Número Atómico (Z):</strong> <span id="clue-atomic-number"></span></li>
+                        <li><strong>Masa Atómica:</strong> <span id="clue-mass"></span> u</li>
+                        <li><strong>Protones / Electrones:</strong> <span id="clue-particles"></span></li>
+                        <li><strong>Neutrones (aprox.):</strong> <span id="clue-neutrons"></span></li>
+                        <li><strong>Electrones de Valencia:</strong> <span id="clue-val-electrons"></span></li>
+                        <li><strong>Valencias comunes:</strong> <span id="clue-valences"></span></li>
+                        <li><strong>Configuración Electrónica:</strong> <span id="clue-config" class="config-text"></span></li>
+                        <li><strong>Electronegatividad:</strong> <span id="clue-electronegativity"></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card card-response" id="response-card">
+                <h2>Respuesta Oculta</h2>
+                <div class="response-wrapper">
+                    <div id="response-hidden-box" class="response-blur">
+                        <span>¿?</span>
+                    </div>
+                    <div id="response-reveal-box" class="response-revealed hidden">
+                        <div class="element-badge" id="resp-badge">H</div>
+                        <div class="element-text">
+                            <span class="element-name" id="resp-name">Hidrógeno</span>
+                            <span class="element-details" id="resp-details">Grupo IA • Período 1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <div class="table-header-info">
+                <h3>Monitoreo de la Tabla Periódica (Elementos Representativos)</h3>
+                <div class="legend">
+                    <div class="legend-item"><span class="legend-color color-pending"></span> Pendiente</div>
+                    <div class="legend-item"><span class="legend-color color-drawn"></span> Sorteado</div>
+                </div>
+            </div>
+            
+            <div class="periodic-table" id="periodic-table">
+                </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 - Software de Gestión Científica para el Día del Logro</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
